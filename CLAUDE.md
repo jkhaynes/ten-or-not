@@ -44,7 +44,6 @@ This project follows the shared workflow in `~/source/repos/home/docs/workflow.m
 
 Particular to this project:
 
-- The constitution's process rules that name Spec Kit or Superpowers are retired; the shared workflow replaces them. Its engineering rules still apply.
 - There is no CI, merge gate or `REVIEW.md` here yet. Run the tests by hand before merging.
 
 Before ending a session:

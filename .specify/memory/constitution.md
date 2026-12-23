@@ -3,8 +3,8 @@
 ## Core Principles
 
 ### I. Spec Before Code
-Every feature starts as a spec in `specs/NNN-feature-name/` (spec.md, plan.md, tasks.md) created
-through Spec Kit. Small changes (bug fixes, refactors, tweaks) may skip the spec, but anything that
+Every feature starts as a spec in `specs/NNN-feature-name/` (`spec.md`, then tickets
+in `issues/`; `plan.md` and `tasks.md` in features planned before 2026-12-23). Small changes (bug fixes, refactors, tweaks) may skip the spec, but anything that
 adds user-visible behavior may not. When implementation shows the spec is wrong, the spec is
 updated first, then the code.
 
@@ -13,14 +13,14 @@ Tests are written before implementation and must fail before any production code
 green, refactor). Code written before its test is deleted and rewritten test-first. See
 `docs/testing.md` for what to test at which level.
 
-### III. Superpowers Owns Implementation
-Implementation of any Spec Kit task list MUST follow the Superpowers workflow: git worktree,
-test-driven development, subagent-driven execution with spec-compliance review then code-quality
-review, code review, finish branch. `/speckit-implement` is not used in this project.
+### III. One Shared Workflow
+Every feature is built in its own git worktree, one ticket at a time, test-first. The finished
+branch passes a code review and then the review panel before it merges. `CLAUDE.md` (Workflow)
+names the skills and the guide.
 
 ### IV. Simplicity
 Build the smallest thing that satisfies the spec. No speculative abstractions, no features outside
-the current spec. Added complexity must be justified in plan.md or an ADR.
+the current spec. Added complexity must be justified in the spec or an ADR.
 
 ### V. Decisions Are Recorded
 Architectural decisions (libraries, data stores, patterns, notable trade-offs) are captured as ADRs
@@ -47,7 +47,7 @@ targets keeping photos, not how bytes move through a single request.
 ### VIII. Measure Before You Model
 Anything that can be measured deterministically (centering ratios, max-grade lookup) is computed in
 a pure, framework-free module and unit-tested against known card measurements. AI/ML is used only
-for what cannot be measured this way, and each such use MUST be justified in the feature's plan.md.
+for what cannot be measured this way, and each such use MUST be justified in the feature's spec.
 Grade thresholds live in one data table, not in the math.
 Rationale: deterministic results are reproducible, testable, and explainable to the user.
 
@@ -90,10 +90,12 @@ Rationale: cards are photographed with a phone, at a table or a card show, not a
 
 ## Governance
 
-This constitution supersedes other practice docs when they conflict. Amendments are made through
-`/speckit-constitution`, with the version bumped (MAJOR for removed or redefined principles, MINOR
-for added ones, PATCH for wording) and a short note of what changed. Every plan.md includes a
-constitution check, and code review verifies compliance; deviations must be justified in plan.md or
+This constitution supersedes other practice docs when they conflict. Amendments need the
+owner's agreement, with the version bumped (MAJOR for removed or redefined principles, MINOR
+for added ones, PATCH for wording) and a short note of what changed. Every spec is checked
+against it, and code review verifies compliance; deviations must be justified in the spec or
 an ADR. Day-to-day guidance lives in `CLAUDE.md`.
 
-**Version**: 1.0.2 | **Ratified**: 2026-10-01 | **Last Amended**: 2026-10-01
+**Version**: 2.0.0 | **Ratified**: 2026-10-01 | **Last Amended**: 2026-12-23
+
+Amendment 2.0.0 (2026-12-23): principle III is the shared workflow, in place of Spec Kit and Superpowers, which are retired. No engineering rule changed.
