@@ -18,4 +18,4 @@ Vue 3 + TypeScript frontend, Python FastAPI + OpenCV backend on Google Cloud Run
 - Google Cloud SDK (`gcloud`) for deploying
 
 ## How we work
-Spec Kit for design, Superpowers for implementation. See [CLAUDE.md](CLAUDE.md).
+Matt Pocock's skills to plan and build, then a review panel before each PR. See [CLAUDE.md](CLAUDE.md).

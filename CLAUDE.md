@@ -34,38 +34,21 @@ Vue 3 + TypeScript (Vite) on Cloudflare Pages; Python FastAPI + OpenCV on Google
 | Why a past decision was made | `docs/adr/` (index in `docs/adr/README.md`) |
 | How to test | `docs/testing.md` |
 | Non-negotiable engineering rules | `.specify/memory/constitution.md` |
-| Feature specs, plans, tasks | `specs/NNN-feature-name/` |
+| Feature specs and tickets | `specs/NNN-feature-name/` |
 
 Read these when the task needs them, not up front.
 
 ## Workflow
 
-This project uses **Spec Kit for design** and **Superpowers for implementation**.
+This project follows the shared workflow in `~/source/repos/home/docs/workflow.md`: Matt Pocock's skills to plan and build, then `/review-panel` before the PR. Read it before starting a feature, a bug fix or a review. If that file isn't on this machine, stop and ask the owner.
 
-**1. Pick the track by size of change**
-- **Feature** (new behavior, touches several files, worth remembering why): full Spec Kit track below.
-- **Small change** (bug fix, tweak, refactor): skip Spec Kit. Use Superpowers directly (systematic-debugging for bugs, test-driven-development for everything else).
-- **Spike / experiment**: Superpowers brainstorming, throwaway branch, no spec. If it survives, promote it to a feature.
+Particular to this project:
 
-**2. Feature track: design (Spec Kit owns this)**
-1. `/speckit-specify` : what and why, no tech choices
-2. `/speckit-clarify` : resolve ambiguity before planning
-3. `/speckit-plan` : technical approach
-4. `/speckit-tasks` : ordered task list
-5. `/speckit-analyze` : consistency check across spec, plan, tasks
+- The constitution's process rules that name Spec Kit or Superpowers are retired; the shared workflow replaces them. Its engineering rules still apply.
+- There is no CI, merge gate or `REVIEW.md` here yet. Run the tests by hand before merging.
 
-During these steps Spec Kit is the source of truth. Do not run Superpowers brainstorming or writing-plans on top of a Spec Kit feature; that creates a second, competing plan.
+Before ending a session:
 
-**3. Feature track: implementation (Superpowers owns this)**
-Do NOT use `/speckit-implement`. Instead, for `specs/NNN-*/tasks.md`:
-1. using-git-worktrees : isolated branch/worktree for the feature
-2. subagent-driven-development : one fresh subagent per task from tasks.md, test-first (red, green, refactor), spec-compliance review then code-quality review
-3. requesting-code-review : before merge
-4. finishing-a-development-branch : merge or PR
-
-If implementation reveals the spec was wrong, stop and update spec.md/plan.md first, then continue.
-
-**4. Before ending a session**
 - Update `docs/state.md` (what changed, what's next, any blockers).
 - Made a real architectural decision (library, data store, pattern, trade-off)? Add an ADR in `docs/adr/`.
 - Changed how components connect? Update `docs/architecture.md`.
