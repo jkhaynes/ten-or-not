@@ -1,6 +1,6 @@
 # TenOrNot Product Requirements
 
-<!-- Product-level PRD: the whole thing, not one feature. Individual features get their own spec via /speckit-specify in specs/. Keep this to what stays true across features. -->
+<!-- Product-level PRD: the whole thing, not one feature. Individual features get their own spec via /to-spec in specs/. Keep this to what stays true across features. -->
 
 **Status:** Draft | **Last updated:** 2026-10-01
 
@@ -31,7 +31,7 @@ Pokémon collectors pay to send cards to PSA without knowing whether a card can 
 - **No other TCGs or graders in v1.** Pokémon and PSA only; designed so CGC/BGS/TAG can be added later.
 
 ## Core Capabilities
-<!-- High level. Each one usually becomes one or more Spec Kit features. -->
+<!-- High level. Each one usually becomes one or more features. -->
 | # | Capability | Release | Priority | Spec |
 |---|------------|---------|----------|------|
 | 1 | Capture and centering: photograph front and back, detect and straighten the card, measure L/R and T/B centering on both sides (bordered and full-art), report the max PSA grade possible | v1 | Must | not started |
